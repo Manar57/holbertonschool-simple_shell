@@ -22,3 +22,4 @@ A simple UNIX command interpreter written in C (Holberton School).
 | shell.h | Header file |
 | execute.c | Runs commands using fork and execve |
 | parse.c | Splits the input line into arguments |
+| path.c | Finds commands using PATH |
