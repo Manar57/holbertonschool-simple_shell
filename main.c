@@ -1,29 +1,33 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+#include "shell.h"
 
 /**
  * main - entry point of the simple shell
+ * @argc: number of arguments
+ * @argv: array of arguments
  *
- * Return: Always 0
+ * Return: exit status of the last command
  */
-int main(void)
+int main(int argc, char **argv)
 {
-	char *line = NULL;
+	char *line = NULL, *command;
 	size_t size = 0;
-	ssize_t len;
+	unsigned int count = 0;
+	int status = 0;
 
+	(void)argc;
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, "($) ", 4);
-		len = getline(&line, &size, stdin);
-		if (len == -1)
+		if (getline(&line, &size, stdin) == -1)
 			break;
-		printf("%s", line);
+		count++;
+		command = strtok(line, " \t\n");
+		if (command != NULL)
+			status = execute(command, argv[0], count);
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);
 	free(line);
-	return (0);
+	return (status);
 }

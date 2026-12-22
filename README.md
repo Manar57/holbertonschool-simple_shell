@@ -19,3 +19,5 @@ A simple UNIX command interpreter written in C (Holberton School).
 | man_1_simple_shell | Manual page |
 | AUTHORS | Contributors |
 | main.c | Shell entry point and main loop |
+| shell.h | Header file |
+| execute.c | Runs commands using fork and execve |
