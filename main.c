@@ -20,7 +20,11 @@ int main(int argc, char **argv)
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, "($) ", 4);
 		if (getline(&line, &size, stdin) == -1)
+		{
+			if (isatty(STDIN_FILENO))
+				write(STDOUT_FILENO, "\n", 1);
 			break;
+		}
 		count++;
 		args = split_line(line);
 		if (args == NULL)
@@ -29,12 +33,15 @@ int main(int argc, char **argv)
 			status = 1;
 			break;
 		}
+		if (args[0] != NULL && strcmp(args[0], "exit") == 0)
+		{
+			free(args);
+			break;
+		}
 		if (args[0] != NULL)
 			status = execute(args, line, argv[0], count);
 		free(args);
 	}
-	if (isatty(STDIN_FILENO))
-		write(STDOUT_FILENO, "\n", 1);
 	free(line);
 	return (status);
 }
