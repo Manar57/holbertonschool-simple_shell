@@ -21,3 +21,4 @@ A simple UNIX command interpreter written in C (Holberton School).
 | main.c | Shell entry point and main loop |
 | shell.h | Header file |
 | execute.c | Runs commands using fork and execve |
+| parse.c | Splits the input line into arguments |

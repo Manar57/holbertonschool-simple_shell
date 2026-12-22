@@ -9,7 +9,7 @@
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL, *command;
+	char *line = NULL, **args;
 	size_t size = 0;
 	unsigned int count = 0;
 	int status = 0;
@@ -22,9 +22,16 @@ int main(int argc, char **argv)
 		if (getline(&line, &size, stdin) == -1)
 			break;
 		count++;
-		command = strtok(line, " \t\n");
-		if (command != NULL)
-			status = execute(command, argv[0], count);
+		args = split_line(line);
+		if (args == NULL)
+		{
+			perror(argv[0]);
+			status = 1;
+			break;
+		}
+		if (args[0] != NULL)
+			status = execute(args, argv[0], count);
+		free(args);
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);

@@ -10,6 +10,7 @@
 
 extern char **environ;
 
-int execute(char *command, char *name, unsigned int count);
+char **split_line(char *line);
+int execute(char **args, char *name, unsigned int count);
 
 #endif /* SHELL_H */
