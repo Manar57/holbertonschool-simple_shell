@@ -1,0 +1,13 @@
+.TH HSH 1 "December 2026" "1.0" "Simple Shell Manual"
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+reads commands from standard input and executes them.
+It works in interactive and non-interactive mode.
+.SH EXAMPLES
+.B echo "/bin/ls" | ./hsh
+.SH AUTHORS
+Manar Alshakhs and Fahad Alshehri

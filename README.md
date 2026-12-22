@@ -1,0 +1,20 @@
+# Simple Shell
+
+A simple UNIX command interpreter written in C (Holberton School).
+
+## Compilation
+
+    gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c -o hsh
+
+## Usage
+
+    ./hsh
+    echo "/bin/ls" | ./hsh
+
+## Files
+
+| File | Description |
+| --- | --- |
+| README.md | Project overview |
+| man_1_simple_shell | Manual page |
+| AUTHORS | Contributors |
