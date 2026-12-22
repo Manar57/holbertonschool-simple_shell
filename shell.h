@@ -16,5 +16,8 @@ char *get_path(void);
 char *join_path(char *dir, size_t len, char *command);
 char *find_command(char *command);
 int execute(char **args, char *line, char *name, unsigned int count);
+void print_env(void);
+int handle_builtin(char **args);
+int read_input(char **line, size_t *size);
 
 #endif /* SHELL_H */

@@ -12,19 +12,11 @@ int main(int argc, char **argv)
 	char *line = NULL, **args;
 	size_t size = 0;
 	unsigned int count = 0;
-	int status = 0;
+	int status = 0, builtin;
 
 	(void)argc;
-	while (1)
+	while (read_input(&line, &size))
 	{
-		if (isatty(STDIN_FILENO))
-			write(STDOUT_FILENO, "($) ", 4);
-		if (getline(&line, &size, stdin) == -1)
-		{
-			if (isatty(STDIN_FILENO))
-				write(STDOUT_FILENO, "\n", 1);
-			break;
-		}
 		count++;
 		args = split_line(line);
 		if (args == NULL)
@@ -33,15 +25,21 @@ int main(int argc, char **argv)
 			status = 1;
 			break;
 		}
-		if (args[0] != NULL && strcmp(args[0], "exit") == 0)
+
+		builtin = handle_builtin(args);
+		if (builtin != 0)
 		{
 			free(args);
-			break;
+			if (builtin == 1)
+				break;
+			continue;
 		}
+
 		if (args[0] != NULL)
 			status = execute(args, line, argv[0], count);
 		free(args);
 	}
+
 	free(line);
 	return (status);
 }

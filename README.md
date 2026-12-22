@@ -23,3 +23,6 @@ A simple UNIX command interpreter written in C (Holberton School).
 | execute.c | Runs commands using fork and execve |
 | parse.c | Splits the input line into arguments |
 | path.c | Finds commands using PATH |
+| env.c | Prints the current environment variables |
+| builtins.c | Handles built-in commands such as env and exit |
+| input.c | Reads user input and displays the shell prompt |
