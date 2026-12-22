@@ -30,7 +30,7 @@ int main(int argc, char **argv)
 			break;
 		}
 		if (args[0] != NULL)
-			status = execute(args, argv[0], count);
+			status = execute(args, line, argv[0], count);
 		free(args);
 	}
 	if (isatty(STDIN_FILENO))

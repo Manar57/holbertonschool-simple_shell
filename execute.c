@@ -3,12 +3,13 @@
 /**
  * execute - runs a command in a child process
  * @args: program path followed by its arguments
+ * @line: input line, freed by the child if execve fails
  * @name: name of the shell, used in error messages
  * @count: number of the current input line
  *
  * Return: exit status of the command
  */
-int execute(char **args, char *name, unsigned int count)
+int execute(char **args, char *line, char *name, unsigned int count)
 {
 	pid_t pid;
 	int status;
@@ -29,6 +30,8 @@ int execute(char **args, char *name, unsigned int count)
 		execve(args[0], args, environ);
 		fprintf(stderr, "%s: %u: %s: Permission denied\n",
 			name, count, args[0]);
+		free(args);
+		free(line);
 		_exit(126);
 	}
 	if (waitpid(pid, &status, 0) == -1)
